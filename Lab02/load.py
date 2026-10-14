@@ -1,4 +1,4 @@
-"""Lab 01, step 2 - LOAD (storage).
+"""Lab 02, step 2 - LOAD (storage).
 
 Loads the newest raw file of each kind into a DuckDB table, then checks it.
 """
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import duckdb                   # the database engine - it runs inside this program
 
-HERE = Path(__file__).parent    # the folder this file is in (lab01/)
+HERE = Path(__file__).parent    # the folder this file is in (Lab02/)
 TABLES = ["carts", "products", "users"]  # one table per source: raw_carts, raw_products, raw_users
 
 

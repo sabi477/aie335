@@ -42,6 +42,10 @@ def fetch(url, params):
             problem = type(error).__name__              # for example "ReadTimeout"
         else:
             if response.status_code == 200:             # 200 = OK: we have the page
+                remaining = response.headers.get("x-ratelimit-remaining")
+                if remaining is not None and int(remaining) < 10:
+                    print(f"extract: rate limit low ({remaining} remaining), waiting 10 s")
+                    time.sleep(10)
                 return response
             if response.status_code not in RETRY_STATUS:
                 # for example 404 (not found): asking again will give the same answer

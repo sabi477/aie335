@@ -1,4 +1,4 @@
-"""Lab 01, step 3 - TRANSFORM. Runs transform.sql inside DuckDB."""
+"""Lab 02, step 3 - TRANSFORM. Runs transform.sql inside DuckDB."""
 from pathlib import Path
 
 import duckdb

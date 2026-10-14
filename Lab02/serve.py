@@ -1,4 +1,4 @@
-"""Lab 01, step 4 - SERVE. Shows the result and exports it for a consumer."""
+"""Lab 02, step 4 - SERVE. Shows the result and exports it for a consumer."""
 import sys
 from pathlib import Path
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lab 01 - run the whole pipeline, in order. Stops at the first step that fails.
+# Lab 02 - run the whole pipeline, in order. Stops at the first step that fails.
 
 # -e: stop at the first command that fails
 # -u: stop if a variable is used that was never set

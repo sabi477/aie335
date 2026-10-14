@@ -1,4 +1,4 @@
--- Lab 01, step 3 - TRANSFORM
+-- Lab 02, step 3 - TRANSFORM
 -- From nested carts to an answer: revenue per product category.
 
 -- 1. one row per product in a cart (the cart's product list is "unnested")
@@ -40,12 +40,13 @@ GROUP BY p.title
 ORDER BY items_sold DESC
 LIMIT 10;
 
--- 4. revenue by state: revenue per customer state
+-- 4. revenue by state: revenue per customer state (C1)
 CREATE OR REPLACE TABLE revenue_by_state AS
 SELECT
-    u.address.state AS customer_state,
-    round(sum(ci.amount_paid), 2) AS revenue
+    u.address.state AS state,
+    count(DISTINCT ci.user_id) AS customers,
+    round(sum(ci.amount_paid), 2) AS revenue_after_discount
 FROM cart_items AS ci
 JOIN raw_users AS u ON u.id = ci.user_id
 GROUP BY u.address.state
-ORDER BY revenue DESC;
+ORDER BY revenue_after_discount DESC;
