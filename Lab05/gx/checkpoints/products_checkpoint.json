@@ -1,0 +1,18 @@
+{
+  "actions": [
+    {
+      "name": "update_data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "9eb30e2f-9998-4fbf-b335-e0b2782270d2",
+  "name": "products_checkpoint",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "65ce2410-4536-4d73-9307-af253294f0c7",
+      "name": "products_validation"
+    }
+  ]
+}

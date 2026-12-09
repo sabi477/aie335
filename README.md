@@ -77,3 +77,24 @@ B4 adımında ise henüz indirme aşamasındayken kullanıcılara ait şifre, kr
 Kendi yazdığımız çıkarıcıyı kullanmaya devam etmenin en büyük avantajı maliyetsiz ve tam kontrolümüzde olmasıdır. Tek bir basit API için dışarıdaki ücretli araçlara para vermeye gerek kalmaz ve kod üzerinde istediğimiz değişikliği anında yapabiliriz.
 
 Hazır bir araca geçmenin nedeni ise veri kaynağı sayısı arttığında ortaya çıkan bakım yüküdür. Şirkette onlarca farklı API'den veri çekmeye başladığımızda her birinin değişen yapısıyla, şifresiyle ve teknik sorunlarıyla uğraşmak ekibin bütün vaktini çalar. Veri ekibinin asıl amacı analiz yapıp şirkete değer katmak olduğu için bu rutin veri taşıma işlerini Airbyte gibi hazır toollara devretmek ekibe büyük zaman kazandırır.
+---
+
+## Lab 04 — Ingestion: Batch from an API, and a Stream
+
+- **Batch (Part B):** `openlibrary_extract.py` pulls a subject from the Open Library REST API, paginates twice (works, then each author's works), stays polite (1 request/s, `User-Agent`, retries with back-off on `429`/`5xx`), and lands the answers untouched in `raw/openlibrary/<date>/` with a manifest line (ELT).
+- **Streaming (Part C):** on simulated AWS (moto) — Kinesis producer/consumer, then a streaming ETL (`consumer.py` + `etl.py`) that adds four fields to each user session and routes it to a USA or an international stream, delivered to two S3 buckets via Firehose.
+- **Part E:** `--subject` / `--max-authors` arguments, a checkpointed consumer (`AFTER_SEQUENCE_NUMBER`, each session sent once) and a dead-letter bucket for failed records.
+
+Details and answers: [Lab04/README.md](Lab04/README.md).
+
+---
+
+## Lab 05 — DataOps and Orchestration
+
+- **Terraform (Part B):** the data lake bucket (versioned, never public) as code, through a module, with the state in an S3 backend on simulated AWS (moto).
+- **Great Expectations (Part C):** `products_suite` (`id` unique, `price` not null, `rating` 0–5), one batch per category (24/24 pass), a checkpoint and Data Docs.
+- **CI (Part D):** `.github/workflows/lab05.yml` runs `lab05/tests` with pytest at every push.
+- **Airflow (Parts E–G):** `carts_daily` (catch-up, a planted 404 bug found in the logs), `lake_pipeline` (bronze → silver with task groups, a Variable, templates and XCom), then a quality gate, a DuckDB warehouse and a publish/notify branch with a 5 % reconciliation.
+- **H2:** a CloudWatch metric from `notify`, and a gate against the mean of the last seven published days.
+
+Details and answers: [Lab05/README.md](Lab05/README.md).

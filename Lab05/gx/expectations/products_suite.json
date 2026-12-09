@@ -1,0 +1,39 @@
+{
+  "expectations": [
+    {
+      "id": "1d5dd7c9-8b02-4f9c-8eab-84dcd5c8507e",
+      "kwargs": {
+        "column": "id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "e3f4c40d-afe2-4b49-8ff5-4afaf8d47cc5",
+      "kwargs": {
+        "column": "price"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "b56d0e80-adeb-4ec3-a596-af86aad59a0b",
+      "kwargs": {
+        "column": "rating",
+        "max_value": 5.0,
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "c0a66c9a-28e3-457a-8d23-9ae1f4e63007",
+  "meta": {
+    "great_expectations_version": "1.24.1"
+  },
+  "name": "products_suite",
+  "notes": null
+}
